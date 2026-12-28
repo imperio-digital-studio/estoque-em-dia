@@ -43,7 +43,7 @@ jobs:
           grep -q "package: name='br.com.imperiodigital.estoqueemdia'" badging.txt
           grep -q "application-label:'Estoque em Dia'" badging.txt
           grep -qE "application: label='Estoque em Dia' icon='[^']+'" badging.txt
-          grep -q "versionName='1.0.0'" badging.txt
+          grep -q "versionName='1.0.1'" badging.txt
           if grep -q "android.permission.INTERNET" badging.txt; then echo "APK PEDE INTERNET"; exit 1; fi
           if grep -qi "mlkit" badging.txt; then echo "APK COM ML KIT"; exit 1; fi
       - name: Ligar KVM
