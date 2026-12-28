@@ -100,15 +100,18 @@ fi
 # Resumo: logo Império Digital + área fixa de doação com botão e QR Code.
 python3 /tmp/tap.py tap "Resumo" || exit 34
 sleep 2
+python3 /tmp/tap.py esperar "Império Digital" || exit 38
 adb shell input swipe 540 1800 540 600 400
 sleep 2
 python3 /tmp/tap.py esperar "Apoiar o app" || exit 35
+adb shell input swipe 540 1600 540 700 400
+sleep 2
+python3 /tmp/tap.py esperar "Doar na Doativa" || exit 37
 adb exec-out screencap -p > tela-doacao.png
 adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml ui-doacao.xml
 grep -oE '(text|content-desc)="[^"]*"' ui-doacao.xml | sort -u | tee textos-doacao.txt
 grep -qi 'QR Code' textos-doacao.txt || { echo "SEM QR CODE DE DOACAO"; exit 36; }
 grep -qi 'Doar na Doativa' textos-doacao.txt || { echo "SEM BOTAO DE DOACAO"; exit 37; }
-grep -qi 'Império Digital' textos-doacao.txt || { echo "SEM MARCA IMPERIO DIGITAL"; exit 38; }
 echo "pt-BR, real e doacao conferidos" | tee traducao.txt
 
 # Ajustes: tema claro/escuro/automático visível.
