@@ -149,7 +149,7 @@ private fun WeekChart(daily: List<DailyTotal>, today: LocalDate, cur: String) {
     val bar = actionTextColor
     val todayBar = MaterialTheme.colorScheme.tertiaryContainer
     val track = MaterialTheme.colorScheme.surfaceContainerHigh
-    val fmt = DateTimeFormatter.ofPattern("EEE")
+    val fmt = DateTimeFormatter.ofPattern("EEE", java.util.Locale("pt", "BR"))
 
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
         Column(Modifier.padding(16.dp)) {
