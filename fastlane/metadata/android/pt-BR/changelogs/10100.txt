@@ -1,0 +1,1 @@
+Correção de textos: título da frente de caixa e dias da semana em português.
