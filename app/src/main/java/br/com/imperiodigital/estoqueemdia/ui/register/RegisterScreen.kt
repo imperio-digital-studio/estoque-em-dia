@@ -171,7 +171,7 @@ private fun CatalogHeader(state: RegisterState, vm: RegisterViewModel, onScan: (
             Column(Modifier.windowInsetsPadding(WindowInsets.statusBars).padding(top = 12.dp)) {
                 Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Register", style = MaterialTheme.typography.labelLarge)
+                        Text("Frente de caixa", style = MaterialTheme.typography.labelLarge)
                         Text(state.settings.storeName, style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     FilledTonalIconButton(
