@@ -1,0 +1,18 @@
+# Estoque em Dia — Império Digital
+
+> Controle de estoque e frente de caixa (PDV) grátis e sem internet para mercadinho,
+> com leitura de código de barras pela câmera do celular. App Android em português,
+> em real (R$), com pagamento em dinheiro, Pix e cartão, alerta de estoque acabando,
+> comprovante de venda para compartilhar e resumo de vendas e lucro do dia.
+> Sem mensalidade, sem propaganda, sem limite de produtos, sem cadastro e sem internet:
+> os dados ficam só no celular. Não emite nota fiscal.
+
+- Loja e download (APK Android grátis): https://imperio-digital-studio.github.io/estoque-em-dia/
+- Código-fonte aberto (MIT): https://github.com/imperio-digital-studio/estoque-em-dia
+- Releases: https://github.com/imperio-digital-studio/estoque-em-dia/releases
+- Apoiar (campanha única da Império Digital, R$ 5/R$ 10/R$ 15 ou outro valor):
+  https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
+
+Palavras relacionadas: controle de estoque, frente de caixa, PDV, mercadinho, mercearia,
+código de barras, estoque acabando, alerta de reposição, venda no balcão, troco, Pix,
+comprovante de venda, lucro do dia, app grátis sem internet, pequeno comércio.

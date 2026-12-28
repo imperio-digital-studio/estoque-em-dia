@@ -1,0 +1,1 @@
+Primeira versão: estoque e frente de caixa grátis sem internet, código de barras, Pix, alerta de reposição e tema claro/escuro/automático.

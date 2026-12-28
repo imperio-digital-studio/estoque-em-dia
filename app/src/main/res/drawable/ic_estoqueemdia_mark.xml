@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estoque em Dia: caixas de estoque + coroa dourada da Império Digital. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFF2A541" android:pathData="M38,42 L41,28 L49,37 L54,25 L59,37 L67,28 L70,42 Z" />
+    <path android:fillColor="#FFF2A541" android:pathData="M38,44 H70 V48 H38 Z" />
+    <path android:fillColor="#FFC7D2FE" android:pathData="M30,58 L38,50 H70 L78,58 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M30,58 H78 V84 Q78,86 76,86 H32 Q30,86 30,84 Z" />
+    <path android:fillColor="#FF4338CA" android:pathData="M51,50 H57 V86 H51 Z" />
+</vector>

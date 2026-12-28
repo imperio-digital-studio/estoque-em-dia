@@ -21,27 +21,28 @@ val gitSha: String = providers.exec {
     isIgnoreExitValue = true
 }.standardOutput.asText.map { it.trim().ifEmpty { "unknown" } }.getOrElse("unknown")
 
-// Release signing comes from keystore.properties locally, or KWENTARO_* env vars in CI.
+// Assinatura de release: keystore.properties local ou variáveis ESTOQUE_* no CI;
+// sem chave própria, usa a chave de depuração para o APK continuar instalável.
 val signing = Properties().apply {
     rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
-    System.getenv("KWENTARO_KEYSTORE")?.let {
+    System.getenv("ESTOQUE_KEYSTORE")?.let {
         setProperty("storeFile", it)
-        setProperty("storePassword", System.getenv("KWENTARO_KEYSTORE_PASSWORD"))
-        setProperty("keyAlias", System.getenv("KWENTARO_KEY_ALIAS"))
-        setProperty("keyPassword", System.getenv("KWENTARO_KEY_PASSWORD"))
+        setProperty("storePassword", System.getenv("ESTOQUE_KEYSTORE_PASSWORD"))
+        setProperty("keyAlias", System.getenv("ESTOQUE_KEY_ALIAS"))
+        setProperty("keyPassword", System.getenv("ESTOQUE_KEY_PASSWORD"))
     }
 }
 
 base {
-    archivesName = "kwentaro-v$appVersion"
+    archivesName = "estoque-em-dia-v$appVersion"
 }
 
 android {
-    namespace = "com.phcodesage.kwentaro"
+    namespace = "br.com.imperiodigital.estoqueemdia"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.phcodesage.kwentaro"
+        applicationId = "br.com.imperiodigital.estoqueemdia"
         minSdk = 26
         targetSdk = 36
         versionCode = appVersionCode
@@ -59,24 +60,13 @@ android {
         }
     }
 
-    // `full`: Google ML Kit scanner. `foss`: open-source ZXing scanner, no proprietary code (F-Droid).
-    flavorDimensions += "distribution"
-    productFlavors {
-        create("full") {
-            dimension = "distribution"
-        }
-        create("foss") {
-            dimension = "distribution"
-            versionNameSuffix = "-foss"
-        }
-    }
-
+    // Sem variantes: leitor de código de barras livre (ZXing), nenhum código proprietário.
     buildTypes {
         debug {
             versionNameSuffix = "-debug"
         }
         release {
-            signingConfig = signingConfigs.findByName("release")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -125,9 +115,7 @@ dependencies {
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
-    "fullImplementation"(libs.androidx.camera.mlkit.vision)
-    "fullImplementation"(libs.mlkit.barcode.scanning)
-    "fossImplementation"(libs.zxing.core)
+    implementation(libs.zxing.core)
 
     implementation(libs.coil.compose)
     implementation(libs.lottie.compose)
@@ -135,7 +123,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
-    "androidTestFullImplementation"(libs.kotlinx.coroutines.play.services)
 }
 
 tasks.register("printVersion") {

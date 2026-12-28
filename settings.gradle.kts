@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Kwentaro"
+rootProject.name = "EstoqueEmDia"
 include(":app")
