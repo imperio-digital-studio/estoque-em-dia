@@ -7,7 +7,7 @@ object SampleData {
 
     val products = listOf(
         p("Arroz branco 5 kg", "Mercearia", 2790, 2190, 24, "7890000000017", "rice_sack"),
-        p("Feijão carioca 1 kg", "Mercearia", 899, 649, 36, "7890000000024", "generic_box"),
+        p("Feijão carioca 1 kg", "Mercearia", 899, 649, 36, "7890000000024", "rice_sack"),
         p("Açúcar cristal 1 kg", "Mercearia", 549, 419, 40, "7890000000031", "sugar"),
         p("Café torrado e moído 500 g", "Mercearia", 1899, 1449, 18, "7890000000048", "coffee_jar"),
         p("Óleo de soja 900 ml", "Mercearia", 749, 589, 30, "7890000000055", "cooking_oil"),
