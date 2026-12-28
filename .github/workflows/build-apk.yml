@@ -42,11 +42,11 @@ jobs:
             app/build/outputs/apk/release/*.apk
             build.log
           if-no-files-found: ignore
-      - name: Publicar APK na Release v1.0.0
+      - name: Publicar APK na Release v1.0.1
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/release/estoque-em-dia-v1.0.0-release.apk estoque-em-dia-v1.0.0.apk
-          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "Estoque em Dia v1.0.0" --notes "Controle de estoque e frente de caixa grátis e sem internet para mercadinho: código de barras pela câmera, dinheiro/Pix/cartão, alerta de produto acabando e resumo de vendas e lucro. App da Império Digital, sem mensalidade, sem propaganda e sem limite de produtos. Baixe o APK abaixo e instale no Android. Apoie na campanha única da Império Digital: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
-          gh release upload v1.0.0 estoque-em-dia-v1.0.0.apk --clobber
+          cp app/build/outputs/apk/release/estoque-em-dia-v1.0.1-release.apk estoque-em-dia-v1.0.1.apk
+          gh release view v1.0.1 >/dev/null 2>&1 || gh release create v1.0.1 --title "Estoque em Dia v1.0.1" --notes "Controle de estoque e frente de caixa grátis e sem internet para mercadinho: código de barras pela câmera, dinheiro/Pix/cartão, alerta de produto acabando e resumo de vendas e lucro. App da Império Digital, sem mensalidade, sem propaganda e sem limite de produtos. Baixe o APK abaixo e instale no Android. Apoie na campanha única da Império Digital: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
+          gh release upload v1.0.1 estoque-em-dia-v1.0.1.apk --clobber
